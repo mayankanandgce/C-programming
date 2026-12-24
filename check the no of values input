@@ -1,0 +1,9 @@
+#include<stdio.h>
+void main()
+{
+int x,y;
+printf("\nEnter any two no. ");
+int a =scanf("%d %d",&x,&y);
+    printf("%d\n", a);
+return;
+}
