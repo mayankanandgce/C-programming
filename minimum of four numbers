@@ -1,0 +1,51 @@
+#include<stdio.h>
+void main()
+{
+int x,y,z,p;
+printf("\nEnter any 4 no. ");
+int a =scanf("%d %d %d %d",&x,&y,&z,&p);
+    int k = x<y && x<z && x<p ?x:y<z && y<p ?y: z<p ?z:p;
+    printf("%d\n", k);
+return;
+}
+
+/*
+ * ============================================================================
+ * PROGRAM SUMMARY: Finding the Smallest of Four Numbers Using Nested Ternary
+ * ============================================================================
+ * 1. Input:
+ *    scanf("%d %d %d %d", &x, &y, &z, &p) reads four integers into x, y, z, p.
+ *    It stores the count of successfully read integers in 'a' (4 if all valid).
+ *
+ * 2. Precedence & Grouping:
+ *    Relational (<) has higher precedence than Logical AND (&&), which has
+ *    higher precedence than Ternary (?:). Also, (?:) is right-associative.
+ *    So C groups the expression like this:
+ *
+ *    (x<y && x<z && x<p) ? x : ( (y<z && y<p) ? y : (z<p ? z : p) )
+ *
+ * 3. Step-by-Step Evaluation:
+ *    - 1st Check: (x < y) && (x < z) && (x < p)
+ *        * If TRUE (1):  'x' is smaller than all others -> k = x.
+ *        * If FALSE (0): Move to the next nested ternary.
+ *
+ *    - 2nd Check: (y < z) && (y < p)
+ *        * (Note: we don't need to re-check y < x because we already know
+ *           'x' is not the unique smallest.)
+ *        * If TRUE (1):  k = y.
+ *        * If FALSE (0): Move to the innermost ternary.
+ *
+ *    - 3rd Check: (z < p)
+ *        * If TRUE (1):  k = z.
+ *        * If FALSE (0): k = p (also handles ties where z == p).
+ *
+ * 4. Output:
+ *    Prints 'k', which holds the smallest value among x, y, z, and p.
+ *
+ * 5. Example Trace (x = 18, y = 7, z = 25, p = 12):
+ *    - (18<7 && 18<25 && 18<12) -> FALSE (stops immediately at 18<7)
+ *    - Moves to: (7<25 && 7<12) -> TRUE && TRUE -> TRUE
+ *    - Picks 'y' -> k = 7
+ *    - Output: 7
+ * ============================================================================
+ */
