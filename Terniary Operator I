@@ -1,0 +1,58 @@
+#include <stdio.h>
+
+void main()
+{
+    /*
+     * =========================================================
+     * FIRST EXPRESSION: int a = 3>4 ? 10 : 8>7 ? 20 : 30;
+     * =========================================================
+     * Key Rule: The ternary operator (?:) is RIGHT-ASSOCIATIVE.
+     * It groups itself like this:
+     *   3>4 ? 10 : (8>7 ? 20 : 30)
+     *
+     * Step 1: Evaluate the outer condition: (3 > 4)
+     *         3 is NOT greater than 4, so this is FALSE (0).
+     *
+     * Step 2: Because it's FALSE, skip '10' and move to the
+     *         false branch after the first ':', which is:
+     *         (8>7 ? 20 : 30)
+     *
+     * Step 3: Evaluate the inner condition: (8 > 7)
+     *         8 IS greater than 7, so this is TRUE (1).
+     *
+     * Step 4: Because it's TRUE, pick the value before ':' -> 20.
+     *
+     * Final Result: a = 20
+     */
+    int a = 3>4 ? 10 : 8>7 ? 20 : 30;
+    printf("%d\n", a); // Prints: 20
+
+    /*
+     * =========================================================
+     * SECOND EXPRESSION: int b = 5>4 ? 6>7 ? 10 : 200 : 30;
+     * =========================================================
+     * Because the ternary operator is RIGHT-ASSOCIATIVE, the
+     * inner ternary sits entirely inside the TRUE branch of
+     * the outer ternary:
+     *   5>4 ? (6>7 ? 10 : 200) : 30
+     *
+     * Step 1: Evaluate the outer condition: (5 > 4)
+     *         5 IS greater than 4, so this is TRUE (1).
+     *
+     * Step 2: Because it's TRUE, ignore ': 30' at the end and
+     *         enter the true branch between '?' and the last ':':
+     *         (6>7 ? 10 : 200)
+     *
+     * Step 3: Evaluate the inner condition: (6 > 7)
+     *         6 is NOT greater than 7, so this is FALSE (0).
+     *
+     * Step 4: Because it's FALSE, skip '10' and pick the value
+     *         after the inner ':' -> 200.
+     *
+     * Final Result: b = 200
+     */
+    int b = 5>4 ? 6>7 ? 10 : 200 : 30;
+    printf("%d\n", b); // Prints: 200
+
+    return;
+}
